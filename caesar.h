@@ -8,8 +8,8 @@
 #include <string>
 
 std::string shift(const int key, const std::string& source);
-// void encode(int key, std::string source, std::string target);
-// void decode(int key, std::string source, std::string target);
 
+void encode(int key, std::string source, std::string target);
+// void decode(int key, std::string source, std::string target);
 
 #endif //INC_06_CESAR_CAESAR_H

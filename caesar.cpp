@@ -3,7 +3,8 @@
 //
 
 #include "caesar.h"
-#include <limits>
+#include <iostream>
+#include <fstream>
 
 using namespace std;
 
@@ -23,4 +24,27 @@ string shift(const int key, const string& source) {
         result += c;
     }
     return result;
+}
+
+void encode(int key, string source, string target) {
+    ifstream file_source;
+    file_source.open(source);
+
+    ofstream file_target;
+    file_target.open(target);
+
+    if (!file_source) {
+        std::cerr << "Erreur opening file" << endl;
+        return;
+    }
+
+    while (file_source) {
+        string next_line;
+        getline(file_source, next_line);
+
+        file_target << shift(key, next_line) << endl;
+    }
+
+    file_source.close();
+    file_target.close();
 }

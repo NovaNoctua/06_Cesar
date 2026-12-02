@@ -24,10 +24,10 @@ Texte chiffré : Erqmrxu, oh prqgh !
 2. Écrire une fonction de déchiffrement qui reçoit les mêmes informations et restitue le texte initial à partir du fichier chiffré.
 
 3. Dans `main`, définir les noms des fichiers et une clé, puis réaliser successivement :
-   - le chiffrement de `clair.txt` dans `chiffre.txt` ;
+   - le chiffrement de `fichiers_txt/clair.txt` dans `chiffre.txt` ;
    - le déchiffrement de `chiffre.txt` dans `dechiffre.txt`, avec la même clé.
 
-   Pour une clé non nulle, `dechiffre.txt` doit contenir exactement le texte de `clair.txt`. Aucune saisie utilisateur n'est demandée.
+   Pour une clé non nulle, `dechiffre.txt` doit contenir exactement le texte de `fichiers_txt/clair.txt`. Aucune saisie utilisateur n'est demandée.
 
 4. Gérer les erreurs :
    - une clé hors de `[0 .. 25]` provoque une `std::invalid_argument` ;
@@ -37,7 +37,7 @@ Texte chiffré : Erqmrxu, oh prqgh !
 
 ### Exemple
 
-Fichier `clair.txt` :
+Fichier `fichiers_txt/clair.txt` :
 
 ```text
 Bonjour, le monde !
@@ -55,7 +55,7 @@ Oh fkdw gruw.
 ABC abc 123.
 ```
 
-Le fichier `dechiffre.txt` retrouve le contenu de `clair.txt`.
+Le fichier `dechiffre.txt` retrouve le contenu de `fichiers_txt/clair.txt`.
 
 Affichage attendu après les deux opérations :
 
