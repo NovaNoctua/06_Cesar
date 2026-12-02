@@ -48,3 +48,38 @@ void encode(int key, string source, string target) {
     file_source.close();
     file_target.close();
 }
+
+void decode(int key, string source, string target)
+{
+    if (key > 26 || key < 0)
+    {
+        throw invalid_argument("key must be between 0 and 25");
+    }
+
+    if (key == 0)
+    {
+        return;
+    }
+
+    ifstream file_source;
+    file_source.open(source);
+
+    if (!file_source) {
+        file_source.close();
+        throw invalid_argument("Can't open file");
+    }
+
+    ofstream file_target;
+    file_target.open(target);
+
+
+    while (file_source) {
+        string next_line;
+        getline(file_source, next_line);
+
+        file_target << shift(-key, next_line) << endl;
+    }
+
+    file_source.close();
+    file_target.close();
+}
