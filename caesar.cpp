@@ -13,12 +13,14 @@ string shift(const int key, const string& source) {
     for (const char c : source) {
         if (c - 'a' >= 0 && c - 'a' < 26) {
             // result += static_cast<char>((c + key) % ('z' + 1) + 'a');
-            result += (c + key - 'z' <= 0) ? static_cast<char>(c + key) : static_cast<char>(c + key - 26);
+            // result += (c + key - 'z' <= 0) ? static_cast<char>(c + key) : static_cast<char>(c + key - 26);
+            result += static_cast<char>((c + key - 'a') % 26 + 'a');
             continue;
         }
         if (c - 'A' >= 0 && c - 'A' < 26) {
             // result += static_cast<char>((c + key) % ('Z' + 1) + 'A');
-            result += (c + key - 'Z' <= 0) ? static_cast<char>(c + key) : static_cast<char>(c + key - 26);
+            // result += (c + key - 'Z' <= 0) ? static_cast<char>(c + key) : static_cast<char>(c + key - 26);
+            result += static_cast<char>((c + key - 'A') % 26 + 'A');
             continue;
         }
         result += c;
@@ -59,7 +61,7 @@ void encode(int key, string source, string target) {
 
 void decode(int key, string source, string target)
 {
-    if (key > 26 || key < 0)
+    if (key > 25 || key < 0)
     {
         throw invalid_argument("key must be between 0 and 25");
     }
