@@ -15,6 +15,9 @@ int main() {
 
     try {
         encode(key, file_clear, file_encoded);
+
+        if (key == 0) cout << "Clé nulle : aucun fichier de sortie produit." << endl;
+
     } catch (exception &e) {
         cout << "Error : " << e.what() << endl;
     }

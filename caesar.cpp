@@ -31,6 +31,10 @@ void encode(int key, string source, string target) {
         throw invalid_argument("key must be between 0 and 25");
     }
 
+    if (key == 0) {
+        return;
+    }
+
     ifstream file_source;
     file_source.open(source);
 
