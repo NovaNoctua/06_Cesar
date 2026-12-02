@@ -27,16 +27,20 @@ string shift(const int key, const string& source) {
 }
 
 void encode(int key, string source, string target) {
+    if (key > 25 || key < 0) {
+        throw invalid_argument("key must be between 0 and 25");
+    }
+
     ifstream file_source;
     file_source.open(source);
 
+    if (!file_source) {
+        file_source.close();
+        throw runtime_error("Can't open file");
+    }
+
     ofstream file_target;
     file_target.open(target);
-
-    if (!file_source) {
-        std::cerr << "Erreur opening file" << endl;
-        return;
-    }
 
     while (file_source) {
         string next_line;
