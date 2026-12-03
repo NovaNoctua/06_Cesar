@@ -87,7 +87,7 @@ void decode(int key, string source, string target)
         string next_line;
         getline(file_source, next_line);
 
-        file_target << shift(-key, next_line) << endl;
+        file_target << shift(26-key, next_line) << endl;
     }
 
     file_source.close();
