@@ -26,7 +26,7 @@ string shift(const int key, const string& text) {
 }
 
 /// Encode an entire file
-void encode(int key, string source, string target) {
+void encode(const int key, const string& source, const string& target) {
     if (key > 25 || key < 0) {
         throw invalid_argument("key must be between 0 and 25");
     }
@@ -57,9 +57,10 @@ void encode(int key, string source, string target) {
 }
 
 /// Decode an entire file
-void decode(int key, string source, string target)
+void decode(const int key, const string& source, const string& target)
 {
     const int alphabet_size = 26;
+    
     if (key > 25 || key < 0)
     {
         throw invalid_argument("key must be between 0 and 25");
@@ -81,10 +82,11 @@ void decode(int key, string source, string target)
     ofstream file_target;
     file_target.open(target);
 
+    const int decoding_key = alphabet_size - key;
 
     string next_line;
     while (getline(file_source, next_line)) {
-        file_target << shift(alphabet_size - key, next_line) << endl;
+        file_target << shift(decoding_key, next_line);
         if (!file_source.eof()) file_target << endl;
     }
 
