@@ -7,9 +7,10 @@
 
 #include <string>
 
-/// Shift letters from a text based on the key
-/// @param key encoding key
-/// @param text string to encode
+/// Shift the letters of a text
+/// @param key shift value
+/// @param text text to shift
+/// @return shifted text
 std::string shift(int key, const std::string& text);
 
 /// Encode an entire file

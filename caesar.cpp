@@ -3,21 +3,25 @@
 //
 
 #include "caesar.h"
-#include <sstream>
+#include <string>
 #include <fstream>
+#include <stdexcept>
 
 using namespace std;
+
+const int alphabet_size = 26;
+
 
 /// Shift letters from a text based on the key
 string shift(const int key, const string& text) {
     string result;
     for (const char c : text) {
-        if (c - 'a' >= 0 && c - 'a' < 26) {
-            result += static_cast<char>((c + key - 'a') % 26 + 'a');
+        if (c - 'a' >= 0 && c - 'a' < alphabet_size) {
+            result += static_cast<char>((c + key - 'a') % alphabet_size + 'a');
             continue;
         }
-        if (c - 'A' >= 0 && c - 'A' < 26) {
-            result += static_cast<char>((c + key - 'A') % 26 + 'A');
+        if (c - 'A' >= 0 && c - 'A' < alphabet_size) {
+            result += static_cast<char>((c + key - 'A') % alphabet_size + 'A');
             continue;
         }
         result += c;
@@ -39,12 +43,15 @@ void encode(const int key, const string& source, const string& target) {
     file_source.open(source);
 
     if (!file_source) {
-        file_source.close();
-        throw runtime_error("Can't open file");
+        throw runtime_error("Can't open file \"" + source + "\"");
     }
 
     ofstream file_target;
     file_target.open(target);
+
+    if (!file_target) {
+        throw runtime_error("Can't create or open file \"" + target + "\"");
+    }
 
     string next_line;
     while (getline(file_source, next_line)) {
@@ -59,8 +66,7 @@ void encode(const int key, const string& source, const string& target) {
 /// Decode an entire file
 void decode(const int key, const string& source, const string& target)
 {
-    const int alphabet_size = 26;
-    
+
     if (key > 25 || key < 0)
     {
         throw invalid_argument("key must be between 0 and 25");
@@ -75,12 +81,15 @@ void decode(const int key, const string& source, const string& target)
     file_source.open(source);
 
     if (!file_source) {
-        file_source.close();
-        throw invalid_argument("Can't open file");
+        throw runtime_error("Can't open file \"" + source + "\"");
     }
 
     ofstream file_target;
     file_target.open(target);
+
+    if (!file_target) {
+        throw runtime_error("Can't create or open file \"" + target + "\"");
+    }
 
     const int decoding_key = alphabet_size - key;
 

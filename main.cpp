@@ -1,8 +1,8 @@
+#include "caesar.h"
 #include <cstdlib>
 #include <iostream>
 #include <string>
-#include <fstream>
-#include "caesar.h"
+#include <exception>
 
 using namespace std;
 
@@ -14,7 +14,7 @@ int main() {
 
     try {
         encode(key, file_clear, file_encoded);
-        encode(26 - key, file_encoded, file_decoded);
+        decode(key, file_encoded, file_decoded);
 
         if (key == 0) {
             cout << "Cle nulle : aucun fichier de sortie produit." << endl;
@@ -24,8 +24,9 @@ int main() {
             cout << "Texte dechiffre enregistre dans " << file_decoded << endl;
         }
 
-    } catch (exception &e) {
+    } catch (const exception &e) {
         cout << "Error : " << e.what() << endl;
+        return EXIT_FAILURE;
     }
     return EXIT_SUCCESS;
 }
