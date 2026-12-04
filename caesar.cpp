@@ -3,7 +3,7 @@
 //
 
 #include "caesar.h"
-#include <iostream>
+#include <sstream>
 #include <fstream>
 
 using namespace std;
@@ -48,11 +48,10 @@ void encode(int key, string source, string target) {
     ofstream file_target;
     file_target.open(target);
 
-    while (file_source) {
-        string next_line;
-        getline(file_source, next_line);
-
-        file_target << shift(key, next_line) << endl;
+    string next_line;
+    while (getline(file_source, next_line)) {
+        file_target << shift(key, next_line);
+        if (!file_source.eof()) file_target << endl;
     }
 
     file_source.close();
