@@ -8,18 +8,15 @@
 
 using namespace std;
 
-string shift(const int key, const string& source) {
+/// Shift letters from a text based on the key
+string shift(const int key, const string& text) {
     string result;
-    for (const char c : source) {
+    for (const char c : text) {
         if (c - 'a' >= 0 && c - 'a' < 26) {
-            // result += static_cast<char>((c + key) % ('z' + 1) + 'a');
-            // result += (c + key - 'z' <= 0) ? static_cast<char>(c + key) : static_cast<char>(c + key - 26);
             result += static_cast<char>((c + key - 'a') % 26 + 'a');
             continue;
         }
         if (c - 'A' >= 0 && c - 'A' < 26) {
-            // result += static_cast<char>((c + key) % ('Z' + 1) + 'A');
-            // result += (c + key - 'Z' <= 0) ? static_cast<char>(c + key) : static_cast<char>(c + key - 26);
             result += static_cast<char>((c + key - 'A') % 26 + 'A');
             continue;
         }
@@ -28,6 +25,7 @@ string shift(const int key, const string& source) {
     return result;
 }
 
+/// Encode an entire file
 void encode(int key, string source, string target) {
     if (key > 25 || key < 0) {
         throw invalid_argument("key must be between 0 and 25");
@@ -58,8 +56,10 @@ void encode(int key, string source, string target) {
     file_target.close();
 }
 
+/// Decode an entire file
 void decode(int key, string source, string target)
 {
+    const int alphabet_size = 26;
     if (key > 25 || key < 0)
     {
         throw invalid_argument("key must be between 0 and 25");
@@ -82,11 +82,10 @@ void decode(int key, string source, string target)
     file_target.open(target);
 
 
-    while (file_source) {
-        string next_line;
-        getline(file_source, next_line);
-
-        file_target << shift(26-key, next_line) << endl;
+    string next_line;
+    while (getline(file_source, next_line)) {
+        file_target << shift(alphabet_size - key, next_line) << endl;
+        if (!file_source.eof()) file_target << endl;
     }
 
     file_source.close();
